@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -39,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,6 +46,7 @@ import dev.rodrigo.levelupbunpo.R
 import dev.rodrigo.levelupbunpo.data.local.Question
 import dev.rodrigo.levelupbunpo.ui.QUESTION_MASTERY_MAX_LEVEL
 import dev.rodrigo.levelupbunpo.ui.UiState
+import dev.rodrigo.levelupbunpo.ui.theme.LevelUpBunpoTheme
 
 private const val QUIZ_SIZE = 10
 
@@ -394,5 +395,73 @@ fun GrammarDescription(grammarDescription: GrammarTip) {
             )
 
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun QuizResultScreenPreview() {
+    LevelUpBunpoTheme {
+        QuizResultScreen(
+            correctAnswers = 8,
+            onStartNewQuiz = {},
+            onNavigateBack = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun LoadingScreenPreview() {
+    LevelUpBunpoTheme {
+        LoadingScreen()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ErrorScreenPreview() {
+    LevelUpBunpoTheme {
+        ErrorScreen(errorMessage = "Not enough questions to start a quiz.")
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun QuizScreenPreview() {
+    LevelUpBunpoTheme {
+        QuizScreen(
+            question = Question(
+                id = 1,
+                grammarPointId = 1,
+                japaneseQuestion = "私_学生です。",
+                correctOption = "は",
+                incorrectOptionOne = "を",
+                incorrectOptionTwo = "と",
+                incorrectOptionThree = "で",
+                japaneseAnswer = "私は学生です。",
+                englishTranslation = "I am a student. (The topic is: I)",
+                mastery = 2
+            ),
+            shuffledOptions = listOf("は", "を", "と", "で"),
+            grammarTip = GrammarTip(
+                title = "〜は (wa)",
+                explanation = "This particle marks the topic or theme of the sentence."
+            ),
+            currentQuestionIndex = 0
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun GrammarDescriptionPreview() {
+    LevelUpBunpoTheme {
+        GrammarDescription(
+            grammarDescription = GrammarTip(
+                title = "〜は (wa)",
+                explanation = "This particle marks the topic or theme of the sentence."
+            )
+        )
     }
 }

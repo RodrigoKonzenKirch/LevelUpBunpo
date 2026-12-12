@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.rodrigo.levelupbunpo.R
 
@@ -62,4 +63,22 @@ fun MenuButton(
             style = MaterialTheme.typography.titleLarge
         )
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun WelcomeScreenPreview() {
+    WelcomeScreen(
+        onStartQuiz = {},
+        onShowAchievements = {}
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MenuButtonPreview() {
+    MenuButton(
+        text = "Start Quiz",
+        onClick = {}
+    )
 }

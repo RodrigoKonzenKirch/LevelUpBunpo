@@ -23,11 +23,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.rodrigo.levelupbunpo.R
+import dev.rodrigo.levelupbunpo.data.local.GrammarPoint
 import dev.rodrigo.levelupbunpo.domain.GrammarPointWithMastery
+import dev.rodrigo.levelupbunpo.domain.TotalMastery
+import dev.rodrigo.levelupbunpo.ui.theme.LevelUpBunpoTheme
 
 @Composable
 fun AchievementsScreen(
@@ -135,5 +139,92 @@ private fun GrammarPointMasteryItem(item: GrammarPointWithMastery) {
                 modifier = Modifier.width(100.dp)
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun LoadingScreenPreview() {
+    LevelUpBunpoTheme {
+        LoadingScreen()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ErrorScreenPreview() {
+    LevelUpBunpoTheme {
+        ErrorScreen(message = "An unknown error occurred")
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SuccessScreenPreview() {
+    LevelUpBunpoTheme {
+        SuccessScreen(
+            uiState = AchievementsUiState.Success(
+                totalMastery = TotalMastery(currentMastery = 12, maxMastery = 30),
+                grammarPointsWithMastery = listOf(
+                    GrammarPointWithMastery(
+                        grammarPoint = GrammarPoint(
+                            id = 1,
+                            grammar = "〜ている",
+                            jlpt = "N5",
+                            meaning = "is doing / ongoing state",
+                            explanation = null,
+                            mastery = 8
+                        ),
+                        currentMastery = 8,
+                        maxMastery = 10
+                    ),
+                    GrammarPointWithMastery(
+                        grammarPoint = GrammarPoint(
+                            id = 2,
+                            grammar = "〜たことがある",
+                            jlpt = "N5",
+                            meaning = "have done before",
+                            explanation = null,
+                            mastery = 4,
+                        ),
+                        currentMastery = 4,
+                        maxMastery = 10
+                    ),
+                    GrammarPointWithMastery(
+                        grammarPoint = GrammarPoint(
+                            id = 3,
+                            grammar = "〜なければならない",
+                            jlpt = "N4",
+                            meaning = "must / have to",
+                            explanation = null,
+                            mastery = 0
+                        ),
+                        currentMastery = 0,
+                        maxMastery = 10
+                    )
+                )
+            )
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun GrammarPointMasteryItemPreview() {
+    LevelUpBunpoTheme {
+        GrammarPointMasteryItem(
+            item = GrammarPointWithMastery(
+                grammarPoint = GrammarPoint(
+                    id = 1,
+                    grammar = "〜ている",
+                    jlpt = "N5",
+                    meaning = "is doing / ongoing state",
+                    explanation = null,
+                    mastery = 8
+                ),
+                currentMastery = 8,
+                maxMastery = 10
+            )
+        )
     }
 }
